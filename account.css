@@ -107,57 +107,6 @@
   width: 100%;
 }
 
-/* "Or sign in with" line */
-.account-divider {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 24px 0 14px;
-  color: var(--muted);
-  font-size: 0.78rem;
-}
-
-.account-divider::before,
-.account-divider::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: var(--line);
-}
-
-/* Google button */
-.account-social {
-  display: grid;
-  gap: 10px;
-}
-
-.social-button {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 11px 14px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--white);
-  color: var(--ink);
-  font-family: inherit;
-  font-size: 0.85rem;
-  font-weight: 600;
-  cursor: pointer;
-  box-shadow: 0 2px 6px rgba(32, 35, 31, 0.08);
-  transition: border-color 0.2s;
-}
-
-.social-button:hover {
-  border-color: var(--green);
-}
-
-.social-icon {
-  width: 20px;
-  height: 20px;
-  flex-shrink: 0;
-}
-
 /* "Don't have an account? Register" */
 .account-switch {
   margin: 22px 0 0;

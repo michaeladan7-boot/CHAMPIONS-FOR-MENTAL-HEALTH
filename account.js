@@ -15,26 +15,16 @@ const MODES = {
     panelTitle: "Welcome back",
     panelText: "Sign in to access your member account.",
     pageTitle: "Sign in | Champions for Mental Health",
-    socialLabel: "Or sign in with",
   },
   register: {
     panelTitle: "Join our community",
     panelText: "Create an account to join the Champions for Mental Health community.",
     pageTitle: "Register | Champions for Mental Health",
-    socialLabel: "Or sign up with",
   },
 };
 
 const panelTitle = document.getElementById("panel-title");
 const panelText = document.getElementById("panel-text");
-const socialLabel = document.getElementById("social-label");
-const socialMessage = document.getElementById("social-message");
-
-// Hide the Google option until GOOGLE_ENABLED is set to true in supabase-config.js
-if (typeof GOOGLE_ENABLED === "undefined" || !GOOGLE_ENABLED) {
-  socialLabel.hidden = true;
-  document.querySelector(".account-social").hidden = true;
-}
 const forms = document.querySelectorAll(".account-form");
 const tabs = document.querySelectorAll(".account-tab");
 const switchLines = document.querySelectorAll(".account-switch");
@@ -48,7 +38,6 @@ function setMode(mode) {
   // Left panel and page title
   panelTitle.textContent = text.panelTitle;
   panelText.textContent = text.panelText;
-  socialLabel.textContent = text.socialLabel;
   document.title = text.pageTitle;
 
   // Only the form for this mode is visible
@@ -152,24 +141,8 @@ document.getElementById("form-signin").addEventListener("submit", async event =>
 
 
 // --------------------------------------------------------------------------
-// Google
-// --------------------------------------------------------------------------
-document.querySelectorAll(".social-button").forEach(button => {
-  button.addEventListener("click", async () => {
-    if (!db) return showMessage(socialMessage, NOT_CONNECTED, true);
-
-    const { error } = await db.auth.signInWithOAuth({
-      provider: "google",
-      options: { redirectTo: window.location.origin + window.location.pathname },
-    });
-    if (error) showMessage(socialMessage, error.message, true);
-  });
-});
-
-
-// --------------------------------------------------------------------------
 // Signed in? Go to the member profile page.
-// (Also runs when someone returns here from the confirmation email or from Google.)
+// (Also runs when someone returns here from the confirmation email.)
 // --------------------------------------------------------------------------
 async function showSession() {
   if (!db) return;

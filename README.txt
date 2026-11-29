@@ -44,3 +44,11 @@ BEFORE LAUNCH (these need a backend or third-party service)
 5. Implement secure authentication before enabling login and registration.
 6. Add a newsletter service, a way to publish news (CMS), and WhatsApp contact if required.
 7. Confirm privacy policy, data handling, domain, hosting, backups and SSL.
+
+SEO AND THE WEBSITE ADDRESS
+- Every page uses https://champions-for-mental-health.netlify.app for its canonical link, social-share
+  address, sitemap.xml and robots.txt.
+- When the custom domain is connected, use Find and Replace in VS Code (all files): search for
+  champions-for-mental-health.netlify.app and replace it with the new domain. Then redeploy.
+- Pages that must not appear on Google (sign-in, profile, 404, coming-soon article) have "noindex".
+- After going live, add the site to Google Search Console and submit /sitemap.xml.

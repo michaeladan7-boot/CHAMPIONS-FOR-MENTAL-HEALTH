@@ -29,6 +29,12 @@ const panelTitle = document.getElementById("panel-title");
 const panelText = document.getElementById("panel-text");
 const socialLabel = document.getElementById("social-label");
 const socialMessage = document.getElementById("social-message");
+
+// Hide the Google option until GOOGLE_ENABLED is set to true in supabase-config.js
+if (typeof GOOGLE_ENABLED === "undefined" || !GOOGLE_ENABLED) {
+  socialLabel.hidden = true;
+  document.querySelector(".account-social").hidden = true;
+}
 const forms = document.querySelectorAll(".account-form");
 const tabs = document.querySelectorAll(".account-tab");
 const switchLines = document.querySelectorAll(".account-switch");
